@@ -1,0 +1,138 @@
+.stat-badge {
+  --stat-color: var(--color-primary);
+  --stat-tint: var(--color-primary-soft);
+
+  position: relative;
+  display: flex;
+  min-height: 8.6rem;
+  align-items: flex-start;
+  gap: 0.95rem;
+  overflow: hidden;
+  padding: 1.15rem;
+  border: 1px solid rgba(229, 227, 217, 0.9);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-badge::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 100% 0 0 0;
+  background: var(--stat-tint);
+  content: "";
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.stat-badge--blue {
+  --stat-color: var(--color-blue);
+  --stat-tint: var(--color-blue-soft);
+}
+
+.stat-badge--amber {
+  --stat-color: #9d6b20;
+  --stat-tint: var(--color-accent-soft);
+}
+
+.stat-badge--rose {
+  --stat-color: var(--color-rose);
+  --stat-tint: var(--color-rose-soft);
+}
+
+.stat-badge--neutral {
+  --stat-color: var(--color-ink-soft);
+  --stat-tint: #ecebe4;
+}
+
+.stat-badge__icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 2.45rem;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border-radius: 0.8rem;
+  color: var(--stat-color);
+  background: var(--stat-tint);
+}
+
+.stat-badge__icon svg {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+
+.stat-badge__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.stat-badge__label {
+  color: var(--color-muted);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.stat-badge__value {
+  margin-top: 0.3rem;
+  color: var(--color-ink);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.stat-badge__hint {
+  margin-top: 0.6rem;
+  color: var(--color-ink-soft);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.stat-badge--compact {
+  min-height: 0;
+  gap: 0.6rem;
+  padding: 0.68rem 0.75rem;
+  border-color: transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  box-shadow: none;
+}
+
+.stat-badge--compact::after {
+  display: none;
+}
+
+.stat-badge--compact .stat-badge__label {
+  font-size: 0.54rem;
+  letter-spacing: 0.09em;
+}
+
+.stat-badge--compact .stat-badge__value {
+  margin-top: 0.2rem;
+  font-size: 1.08rem;
+  letter-spacing: -0.035em;
+}
+
+.stat-badge--compact .stat-badge__icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-basis: 1.8rem;
+  border-radius: 0.55rem;
+}
+
+.stat-badge--compact .stat-badge__hint {
+  display: none;
+}
