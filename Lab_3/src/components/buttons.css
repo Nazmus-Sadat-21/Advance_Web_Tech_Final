@@ -1,0 +1,60 @@
+.button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition:
+    transform var(--ease-out),
+    background-color var(--ease-out),
+    border-color var(--ease-out),
+    color var(--ease-out),
+    box-shadow var(--ease-out);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.button--light {
+  color: #123b31;
+  background: #f7f3e9;
+  box-shadow: 0 10px 25px -18px rgba(0, 0, 0, 0.8);
+}
+
+.button--light:hover {
+  background: var(--color-surface);
+}
+
+.button--outline-light {
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--color-surface);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.button--outline-light:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.button--subtle {
+  border-color: var(--color-border);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.button--subtle:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-soft);
+}

@@ -1,0 +1,65 @@
+.course-tag {
+  --tag-ink: #1b6753;
+  --tag-bg: #e7f4ee;
+  --tag-border: #d4e9df;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.34rem 0.58rem;
+  border: 1px solid var(--tag-border);
+  border-radius: var(--radius-pill);
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.course-tag::before {
+  width: 0.3rem;
+  height: 0.3rem;
+  flex: 0 0 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+  opacity: 0.7;
+}
+
+.course-tag--sky {
+  --tag-ink: #3e648f;
+  --tag-bg: #e9f0f8;
+  --tag-border: #d8e4f2;
+}
+
+.course-tag--peach {
+  --tag-ink: #8b6022;
+  --tag-bg: #fbf0dd;
+  --tag-border: #f2e2c6;
+}
+
+.course-tag--lilac {
+  --tag-ink: #695798;
+  --tag-bg: #eeeaf7;
+  --tag-border: #e1dbef;
+}
+
+.course-tag--rose {
+  --tag-ink: #a34d3d;
+  --tag-bg: #f8e7e3;
+  --tag-border: #f0d8d2;
+}
+
+.course-tag--sand {
+  --tag-ink: #71644c;
+  --tag-bg: #f3efe4;
+  --tag-border: #e9e2d2;
+}
+
+.course-tag--slate {
+  --tag-ink: #53666a;
+  --tag-bg: #eceff0;
+  --tag-border: #dfe5e5;
+}
