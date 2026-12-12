@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import DashboardHeader from './components/DashboardHeader.jsx'
 import SearchBar from './components/SearchBar.jsx'
+import SortControls from './components/SortControls.jsx'
 import StatBadge from './components/StatBadge.jsx'
 import StudentCard from './components/StudentCard.jsx'
 import { students as studentRoster } from './data/students.js'
@@ -34,6 +35,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [favorites, setFavorites] = useState([])
+  const [sortBy, setSortBy] = useState('default')
 
   // Simulate an API request so the dashboard practices a real loading lifecycle.
   useEffect(() => {
@@ -59,16 +61,28 @@ function App() {
     )
   }, [students, query])
 
+  const sortedStudents = useMemo(() => {
+    if (sortBy === 'name') {
+      return [...filteredStudents].sort((a, b) => a.name.localeCompare(b.name))
+    }
+
+    if (sortBy === 'gpa') {
+      return [...filteredStudents].sort((a, b) => b.gpa - a.gpa)
+    }
+
+    return filteredStudents
+  }, [filteredStudents, sortBy])
+
   useEffect(() => {
     if (isLoading) {
       document.title = 'Loading students… | Northstar Dashboard'
       return
     }
 
-    document.title = `Dashboard — ${filteredStudents.length} Student${
-      filteredStudents.length === 1 ? '' : 's'
+    document.title = `Dashboard — ${sortedStudents.length} Student${
+      sortedStudents.length === 1 ? '' : 's'
     }`
-  }, [filteredStudents.length, isLoading])
+  }, [sortedStudents.length, isLoading])
 
   function toggleFavorite(studentId) {
     setFavorites((current) =>
@@ -147,7 +161,7 @@ function App() {
               <p className="section-description">
                 {isLoading
                   ? 'Fetching the latest learner snapshot…'
-                  : `Showing ${filteredStudents.length} of ${students.length} learners. Search live by name or major.`}
+                  : `Showing ${sortedStudents.length} of ${students.length} learners. Search live by name or major.`}
               </p>
             </div>
 
@@ -157,6 +171,7 @@ function App() {
                 onChange={setQuery}
                 resultCount={filteredStudents.length}
               />
+              <SortControls sortBy={sortBy} onChange={setSortBy} />
             </div>
           </div>
 
@@ -166,7 +181,7 @@ function App() {
                 <span className="spinner" aria-hidden="true" />
                 <p>Loading student roster…</p>
               </div>
-            ) : filteredStudents.length === 0 ? (
+            ) : sortedStudents.length === 0 ? (
               <div className="student-empty" role="status">
                 <h3>No students match “{query}”</h3>
                 <p>Try a different name or major, or clear the search to see everyone.</p>
@@ -175,7 +190,7 @@ function App() {
                 </button>
               </div>
             ) : (
-              filteredStudents.map((student) => (
+              sortedStudents.map((student) => (
                 <StudentCard
                   key={student.id}
                   name={student.name}
