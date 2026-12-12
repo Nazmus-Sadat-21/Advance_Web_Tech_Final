@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bell, GraduationCap, Search } from 'lucide-react'
+import { ArrowUpRight, Bell, GraduationCap, Heart, Search } from 'lucide-react'
 import PropTypes from 'prop-types'
 import './DashboardHeader.css'
 
@@ -19,6 +19,7 @@ function DashboardHeader({
   semester = 'Spring 2026',
   advisorName = 'Nazmus Sadat',
   advisorRole = 'Academic advisor',
+  favoriteCount = 0,
 }) {
   return (
     <header className="dashboard-header">
@@ -87,6 +88,11 @@ function DashboardHeader({
               <button className="button button--outline-light" type="button">
                 Manage students
               </button>
+              <span className="hero-favorites" aria-label={`${favoriteCount} favorite students`}>
+                <Heart size={15} fill={favoriteCount > 0 ? 'currentColor' : 'none'} />
+                <strong>{favoriteCount}</strong>
+                favorite{favoriteCount === 1 ? '' : 's'}
+              </span>
             </div>
           </div>
 
@@ -143,6 +149,7 @@ DashboardHeader.propTypes = {
   semester: PropTypes.string,
   advisorName: PropTypes.string,
   advisorRole: PropTypes.string,
+  favoriteCount: PropTypes.number,
 }
 
 export default DashboardHeader

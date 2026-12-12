@@ -33,6 +33,7 @@ function App() {
   const [students, setStudents] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [query, setQuery] = useState('')
+  const [favorites, setFavorites] = useState([])
 
   // Simulate an API request so the dashboard practices a real loading lifecycle.
   useEffect(() => {
@@ -58,6 +59,14 @@ function App() {
     )
   }, [students, query])
 
+  function toggleFavorite(studentId) {
+    setFavorites((current) =>
+      current.includes(studentId)
+        ? current.filter((id) => id !== studentId)
+        : [...current, studentId],
+    )
+  }
+
   return (
     <div className="app-shell">
       <DashboardHeader
@@ -67,6 +76,7 @@ function App() {
         semester="Spring 2026"
         advisorName="Nazmus Sadat"
         advisorRole="Academic advisor"
+        favoriteCount={favorites.length}
       />
 
       <main className="dashboard-main">
@@ -167,6 +177,8 @@ function App() {
                   standing={student.standing}
                   standingTone={student.standingTone}
                   courses={student.courses}
+                  isFavorite={favorites.includes(student.id)}
+                  onToggleFavorite={toggleFavorite}
                 />
               ))
             )}

@@ -1,4 +1,5 @@
-import { ArrowUpRight, MoreHorizontal } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Heart, MoreHorizontal } from 'lucide-react'
 import PropTypes from 'prop-types'
 import CourseTag from './CourseTag.jsx'
 import StatBadge from './StatBadge.jsx'
@@ -15,7 +16,16 @@ function StudentCard({
   standing,
   standingTone,
   courses,
+  isFavorite = false,
+  onToggleFavorite,
 }) {
+  const [favorite, setFavorite] = useState(isFavorite)
+
+  function handleFavoriteToggle() {
+    setFavorite((current) => !current)
+    onToggleFavorite?.(id)
+  }
+
   return (
     <article className="student-card">
       <div className="student-card__top">
@@ -30,13 +40,25 @@ function StudentCard({
           <span className="student-card__presence" aria-hidden="true" />
         </div>
 
-        <button
-          className="student-card__menu"
-          type="button"
-          aria-label={`More options for ${name}`}
-        >
-          <MoreHorizontal size={18} />
-        </button>
+        <div className="student-card__actions">
+          <button
+            className={`student-card__favorite${favorite ? ' is-favorite' : ''}`}
+            type="button"
+            aria-pressed={favorite}
+            aria-label={favorite ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
+            onClick={handleFavoriteToggle}
+          >
+            <Heart size={17} fill={favorite ? 'currentColor' : 'none'} />
+          </button>
+
+          <button
+            className="student-card__menu"
+            type="button"
+            aria-label={`More options for ${name}`}
+          >
+            <MoreHorizontal size={18} />
+          </button>
+        </div>
       </div>
 
       <div className="student-card__identity">
@@ -114,6 +136,8 @@ StudentCard.propTypes = {
         .isRequired,
     }),
   ).isRequired,
+  isFavorite: PropTypes.bool,
+  onToggleFavorite: PropTypes.func,
 }
 
 export default StudentCard
