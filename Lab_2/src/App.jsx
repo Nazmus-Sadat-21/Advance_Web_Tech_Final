@@ -59,6 +59,17 @@ function App() {
     )
   }, [students, query])
 
+  useEffect(() => {
+    if (isLoading) {
+      document.title = 'Loading students… | Northstar Dashboard'
+      return
+    }
+
+    document.title = `Dashboard — ${filteredStudents.length} Student${
+      filteredStudents.length === 1 ? '' : 's'
+    }`
+  }, [filteredStudents.length, isLoading])
+
   function toggleFavorite(studentId) {
     setFavorites((current) =>
       current.includes(studentId)
