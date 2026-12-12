@@ -61,6 +61,37 @@
   margin-top: var(--space-6);
 }
 
+.student-loading {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 16rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.9rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-ink-soft);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.spinner {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2.5px solid rgba(15, 79, 63, 0.16);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .lower-section {
   padding-bottom: var(--space-12);
 }

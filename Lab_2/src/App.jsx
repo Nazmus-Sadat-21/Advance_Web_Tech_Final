@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
   BookOpenCheck,
@@ -12,7 +13,7 @@ import {
 import DashboardHeader from './components/DashboardHeader.jsx'
 import StatBadge from './components/StatBadge.jsx'
 import StudentCard from './components/StudentCard.jsx'
-import { students } from './data/students.js'
+import { students as studentRoster } from './data/students.js'
 import './App.css'
 
 const navItems = [
@@ -30,6 +31,19 @@ const courseHealth = [
 ]
 
 function App() {
+  const [students, setStudents] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  // Simulate an API request so the dashboard practices a real loading lifecycle.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStudents(studentRoster)
+      setIsLoading(false)
+    }, 1500)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <div className="app-shell">
       <DashboardHeader
@@ -114,21 +128,28 @@ function App() {
           </div>
 
           <div className="student-grid">
-            {students.map((student) => (
-              <StudentCard
-                key={student.id}
-                name={student.name}
-                id={student.id}
-                avatar={student.avatar}
-                gpa={student.gpa}
-                major={student.major}
-                credits={student.credits}
-                progress={student.progress}
-                standing={student.standing}
-                standingTone={student.standingTone}
-                courses={student.courses}
-              />
-            ))}
+            {isLoading ? (
+              <div className="student-loading" role="status" aria-live="polite">
+                <span className="spinner" aria-hidden="true" />
+                <p>Loading student roster…</p>
+              </div>
+            ) : (
+              students.map((student) => (
+                <StudentCard
+                  key={student.id}
+                  name={student.name}
+                  id={student.id}
+                  avatar={student.avatar}
+                  gpa={student.gpa}
+                  major={student.major}
+                  credits={student.credits}
+                  progress={student.progress}
+                  standing={student.standing}
+                  standingTone={student.standingTone}
+                  courses={student.courses}
+                />
+              ))
+            )}
           </div>
         </section>
 
