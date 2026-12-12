@@ -1,16 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowUpRight,
   BookOpenCheck,
   Download,
   GraduationCap,
-  Search,
-  SlidersHorizontal,
   Sparkles,
   TriangleAlert,
   UsersRound,
 } from 'lucide-react'
 import DashboardHeader from './components/DashboardHeader.jsx'
+import SearchBar from './components/SearchBar.jsx'
 import StatBadge from './components/StatBadge.jsx'
 import StudentCard from './components/StudentCard.jsx'
 import { students as studentRoster } from './data/students.js'
@@ -33,6 +32,7 @@ const courseHealth = [
 function App() {
   const [students, setStudents] = useState([])
   const [isLoading, setIsLoading] = useState(true)
+  const [query, setQuery] = useState('')
 
   // Simulate an API request so the dashboard practices a real loading lifecycle.
   useEffect(() => {
@@ -43,6 +43,20 @@ function App() {
 
     return () => clearTimeout(timer)
   }, [])
+
+  const filteredStudents = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+
+    if (!needle) {
+      return students
+    }
+
+    return students.filter(
+      (student) =>
+        student.name.toLowerCase().includes(needle) ||
+        student.major.toLowerCase().includes(needle),
+    )
+  }, [students, query])
 
   return (
     <div className="app-shell">
@@ -110,20 +124,18 @@ function App() {
               <p className="section-eyebrow">Spring 2026 · 248 learners</p>
               <h2 id="students-title">Students to watch</h2>
               <p className="section-description">
-                Six learners with meaningful momentum, milestones, or moments that need your
-                attention.
+                {isLoading
+                  ? 'Fetching the latest learner snapshot…'
+                  : `Showing ${filteredStudents.length} of ${students.length} learners. Search live by name or major.`}
               </p>
             </div>
 
             <div className="section-toolbar">
-              <button className="button button--subtle" type="button">
-                <Search size={16} />
-                Find a student
-              </button>
-              <button className="button button--subtle" type="button">
-                <SlidersHorizontal size={16} />
-                Filter
-              </button>
+              <SearchBar
+                value={query}
+                onChange={setQuery}
+                resultCount={filteredStudents.length}
+              />
             </div>
           </div>
 
@@ -133,8 +145,16 @@ function App() {
                 <span className="spinner" aria-hidden="true" />
                 <p>Loading student roster…</p>
               </div>
+            ) : filteredStudents.length === 0 ? (
+              <div className="student-empty" role="status">
+                <h3>No students match “{query}”</h3>
+                <p>Try a different name or major, or clear the search to see everyone.</p>
+                <button className="button button--subtle" type="button" onClick={() => setQuery('')}>
+                  Clear search
+                </button>
+              </div>
             ) : (
-              students.map((student) => (
+              filteredStudents.map((student) => (
                 <StudentCard
                   key={student.id}
                   name={student.name}

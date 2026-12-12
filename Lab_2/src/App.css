@@ -92,6 +92,39 @@
   }
 }
 
+.student-empty {
+  display: flex;
+  grid-column: 1 / -1;
+  min-height: 14rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: var(--space-6);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.student-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.student-empty p {
+  max-width: 30rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.student-empty .button {
+  margin-top: 0.6rem;
+}
+
 .lower-section {
   padding-bottom: var(--space-12);
 }
