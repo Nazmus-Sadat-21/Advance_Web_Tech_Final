@@ -1,0 +1,31 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-canvas);
+}
+
+.app-placeholder {
+  width: min(var(--content-width), calc(100% - (var(--page-gutter) * 2)));
+  margin: 0 auto;
+  padding: var(--space-16) 0;
+}
+
+.app-placeholder__eyebrow {
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-placeholder h1 {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.app-placeholder p {
+  margin-top: var(--space-3);
+  color: var(--color-ink-soft);
+}
