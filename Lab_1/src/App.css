@@ -26,8 +26,47 @@
   margin-top: var(--space-6);
 }
 
+.section-title-block {
+  max-width: 42rem;
+}
+
+.section-description {
+  max-width: 36rem;
+  margin-top: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.section-toolbar .button {
+  min-height: 2.55rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.72rem;
+}
+
+.students-section {
+  padding-bottom: var(--space-16);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
 @media (max-width: 68rem) {
   .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -35,6 +74,18 @@
 @media (max-width: 40rem) {
   .stat-grid {
     grid-template-columns: 1fr;
+  }
+
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-toolbar {
+    width: 100%;
+  }
+
+  .section-toolbar .button {
+    flex: 1;
   }
 }
 

@@ -2,11 +2,15 @@ import {
   BookOpenCheck,
   Download,
   GraduationCap,
+  Search,
+  SlidersHorizontal,
   TriangleAlert,
   UsersRound,
 } from 'lucide-react'
 import DashboardHeader from './components/DashboardHeader.jsx'
 import StatBadge from './components/StatBadge.jsx'
+import StudentCard from './components/StudentCard.jsx'
+import { students } from './data/students.js'
 import './App.css'
 
 const navItems = [
@@ -70,6 +74,52 @@ function App() {
               tone="rose"
               icon={<TriangleAlert />}
             />
+          </div>
+        </section>
+
+        <section
+          className="dashboard-section students-section"
+          id="students"
+          aria-labelledby="students-title"
+        >
+          <div className="section-heading">
+            <div className="section-title-block">
+              <p className="section-eyebrow">Spring 2026 · 248 learners</p>
+              <h2 id="students-title">Students to watch</h2>
+              <p className="section-description">
+                Six learners with meaningful momentum, milestones, or moments that need your
+                attention.
+              </p>
+            </div>
+
+            <div className="section-toolbar">
+              <button className="button button--subtle" type="button">
+                <Search size={16} />
+                Find a student
+              </button>
+              <button className="button button--subtle" type="button">
+                <SlidersHorizontal size={16} />
+                Filter
+              </button>
+            </div>
+          </div>
+
+          <div className="student-grid">
+            {students.map((student) => (
+              <StudentCard
+                key={student.id}
+                name={student.name}
+                id={student.id}
+                avatar={student.avatar}
+                gpa={student.gpa}
+                major={student.major}
+                credits={student.credits}
+                progress={student.progress}
+                standing={student.standing}
+                standingTone={student.standingTone}
+                courses={student.courses}
+              />
+            ))}
           </div>
         </section>
       </main>
