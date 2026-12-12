@@ -3,29 +3,48 @@
   background: var(--color-canvas);
 }
 
-.app-placeholder {
+.dashboard-main {
+  position: relative;
+  z-index: 2;
   width: min(var(--content-width), calc(100% - (var(--page-gutter) * 2)));
-  margin: 0 auto;
-  padding: var(--space-16) 0;
+  margin: -3.1rem auto 0;
+  padding-bottom: var(--space-16);
 }
 
-.app-placeholder__eyebrow {
+.dashboard-section {
+  scroll-margin-top: var(--space-8);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.section-eyebrow {
   color: var(--color-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.app-placeholder h1 {
-  margin-top: var(--space-3);
+.section-heading h2 {
+  margin-top: var(--space-2);
   font-family: var(--font-display);
-  font-size: var(--text-hero);
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
   font-weight: 400;
   letter-spacing: -0.03em;
 }
 
-.app-placeholder p {
-  margin-top: var(--space-3);
-  color: var(--color-ink-soft);
+@media (max-width: 40rem) {
+  .dashboard-main {
+    margin-top: -2.2rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
