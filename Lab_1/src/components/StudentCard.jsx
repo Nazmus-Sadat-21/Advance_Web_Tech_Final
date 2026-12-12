@@ -27,7 +27,7 @@ function StudentCard({
             width="72"
             height="72"
           />
-          <span className="student-card__presence" aria-label="Recently active" />
+          <span className="student-card__presence" aria-hidden="true" />
         </div>
 
         <button

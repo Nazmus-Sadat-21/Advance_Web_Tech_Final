@@ -368,7 +368,7 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 68rem) {
+@media (max-width: 60rem) {
   .header-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;

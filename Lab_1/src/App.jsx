@@ -1,9 +1,11 @@
 import {
+  ArrowUpRight,
   BookOpenCheck,
   Download,
   GraduationCap,
   Search,
   SlidersHorizontal,
+  Sparkles,
   TriangleAlert,
   UsersRound,
 } from 'lucide-react'
@@ -18,6 +20,13 @@ const navItems = [
   { label: 'Students', href: '#students' },
   { label: 'Courses', href: '#courses' },
   { label: 'Insights', href: '#insights' },
+]
+
+const courseHealth = [
+  { name: 'Data Structures', code: 'CS 214', completion: 92, students: 42, color: 'mint' },
+  { name: 'Design Systems', code: 'IXD 302', completion: 84, students: 31, color: 'lilac' },
+  { name: 'Climate Policy', code: 'ENV 218', completion: 77, students: 26, color: 'sky' },
+  { name: 'Thermodynamics', code: 'ME 241', completion: 61, students: 38, color: 'rose' },
 ]
 
 function App() {
@@ -122,7 +131,86 @@ function App() {
             ))}
           </div>
         </section>
+
+        <section className="dashboard-section lower-section" aria-label="Course health and cohort insights">
+          <div className="lower-grid">
+            <div className="course-panel" id="courses" aria-labelledby="courses-title">
+              <div className="panel-heading">
+                <div>
+                  <p className="section-eyebrow">Courses</p>
+                  <h2 id="courses-title">Course health</h2>
+                  <p className="panel-description">
+                    A live pulse on the classes this cohort shares.
+                  </p>
+                </div>
+                <button className="panel-link" type="button">
+                  Course catalog
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+
+              <div className="course-list">
+                {courseHealth.map((course) => (
+                  <div className={`course-health course-health--${course.color}`} key={course.code}>
+                    <span className="course-health__code">{course.code}</span>
+                    <div className="course-health__body">
+                      <div className="course-health__meta">
+                        <strong>{course.name}</strong>
+                        <span>{course.completion}%</span>
+                      </div>
+                      <div
+                        className="course-health__track"
+                        role="progressbar"
+                        aria-label={`${course.name} completion`}
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow={course.completion}
+                      >
+                        <span style={{ width: `${course.completion}%` }} />
+                      </div>
+                      <p>{course.students} students · 3 sections</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <aside className="insight-card" id="insights" aria-labelledby="insights-title">
+              <div className="insight-card__glow" aria-hidden="true" />
+              <div className="insight-card__top">
+                <span className="insight-card__icon" aria-hidden="true">
+                  <Sparkles size={18} />
+                </span>
+                <span className="insight-card__tag">Weekly insight</span>
+              </div>
+
+              <h2 id="insights-title">Early check-ins are moving the needle.</h2>
+              <p className="insight-card__copy">
+                Students who met with an advisor in the first three weeks are completing courses
+                at a higher rate than their peers.
+              </p>
+
+              <div className="insight-card__metric">
+                <strong>+18%</strong>
+                <span>course completion</span>
+              </div>
+
+              <div className="insight-card__footer">
+                <span>Across 6 courses</span>
+                <button className="insight-card__link" type="button">
+                  Open insights
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
       </main>
+
+      <footer className="app-footer">
+        <p>Northstar · Student success workspace</p>
+        <p>Spring 2026 · Updated 2 min ago</p>
+      </footer>
     </div>
   )
 }
