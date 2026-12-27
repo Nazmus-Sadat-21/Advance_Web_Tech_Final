@@ -1,12 +1,12 @@
-import { connection } from "next/server";
 import ErrorMessages from "@/custom_components/ErrorMessages";
 import StatCard from "@/custom_components/StatCard";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
 
-export default async function HomePage() {
-  await connection(); // load fresh data on every visit, not during the build
+// Load fresh numbers on every visit, not once during the build.
+export const dynamic = "force-dynamic";
 
+export default async function HomePage() {
   let products: Product[] = [];
   let errors: string[] = [];
 
