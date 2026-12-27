@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorMessages from "@/custom_components/ErrorMessages";
+import PriceStockForm from "@/custom_components/PriceStockForm";
+import ToggleActiveButton from "@/custom_components/ToggleActiveButton";
 import { api, getErrorMessages, isNotFoundError } from "@/lib/api";
 import type { Product } from "@/types/product";
 
@@ -12,6 +14,7 @@ export default function ProductDetailsPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
+  const [reloadCount, setReloadCount] = useState(0);
 
   useEffect(() => {
     async function loadProduct() {
@@ -25,7 +28,7 @@ export default function ProductDetailsPage() {
     }
 
     loadProduct();
-  }, [id]);
+  }, [id, reloadCount]); // changing reloadCount loads the product again
 
   return (
     <>
@@ -47,6 +50,11 @@ export default function ProductDetailsPage() {
             <li>Updated: {new Date(product.updatedAt).toLocaleString()}</li>
           </ul>
           <Link href={`/products/${product.id}/edit`}>Edit</Link>
+          <ToggleActiveButton productId={product.id} onToggled={setProduct} />
+          <PriceStockForm
+            product={product}
+            onUpdated={() => setReloadCount(reloadCount + 1)}
+          />
         </>
       )}
 

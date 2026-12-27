@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorMessages from "@/custom_components/ErrorMessages";
-import ProductCard from "@/custom_components/ProductCard";
+import ProductGrid from "@/custom_components/ProductGrid";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
 
@@ -44,11 +44,7 @@ export default function CategoryPage() {
       {!loading && errors.length === 0 && products.length === 0 && (
         <p>No products in this category</p>
       )}
-      <div className="product-grid">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
+      <ProductGrid products={products} onChange={setProducts} />
     </>
   );
 }
