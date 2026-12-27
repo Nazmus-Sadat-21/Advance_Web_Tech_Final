@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import ErrorMessages from "@/custom_components/ErrorMessages";
+import StatCard from "@/custom_components/StatCard";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
 
@@ -21,15 +22,17 @@ export default async function HomePage() {
 
   return (
     <>
-      <h1>Product Inventory</h1>
+      <h1 className="text-3xl font-bold text-blue-700 sm:text-4xl dark:text-blue-400">
+        Product Inventory
+      </h1>
       <p>Keep track of every product, price and stock level in one place.</p>
       <ErrorMessages messages={errors} />
       {errors.length === 0 && (
-        <ul>
-          <li>Total products: {products.length}</li>
-          <li>Active products: {activeProducts}</li>
-          <li>Total stock: {totalStock}</li>
-        </ul>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatCard label="Total products" value={products.length} />
+          <StatCard label="Active products" value={activeProducts} />
+          <StatCard label="Total stock" value={totalStock} />
+        </div>
       )}
     </>
   );

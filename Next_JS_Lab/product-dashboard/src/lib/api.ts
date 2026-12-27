@@ -22,3 +22,8 @@ export function getErrorMessages(error: unknown): string[] {
 export function isNotFoundError(error: unknown): boolean {
   return axios.isAxiosError(error) && error.response?.status === 404;
 }
+
+// Backend validation messages start with the field name: "price must be ...".
+export function hasFieldError(messages: string[], field: string): boolean {
+  return messages.some((message) => message.startsWith(`${field} `));
+}

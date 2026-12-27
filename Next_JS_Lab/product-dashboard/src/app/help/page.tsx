@@ -1,9 +1,12 @@
 export default function HelpPage() {
   return (
     <>
-      <h1>Help</h1>
-      <p>Open the Products page to see every product in the inventory.</p>
-      <p>Use &quot;View details&quot; on a card to see all its information.</p>
+      <h1 className="text-2xl font-bold sm:text-3xl">Help</h1>
+      <ul className="list-disc space-y-2 pl-5">
+        <li>Open the Products page to see, search and filter all products.</li>
+        <li>Use &quot;Add Product&quot; to create a new product.</li>
+        <li>Use &quot;View details&quot; to edit a product or its stock.</li>
+      </ul>
     </>
   );
 }

@@ -23,7 +23,7 @@ export default function ProductGrid({ products, onChange }: ProductGridProps) {
   }
 
   return (
-    <div className="product-grid">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
         <ProductCard
           key={product.id}

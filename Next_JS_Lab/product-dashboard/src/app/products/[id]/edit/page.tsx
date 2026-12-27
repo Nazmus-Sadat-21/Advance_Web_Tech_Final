@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ErrorMessages from "@/custom_components/ErrorMessages";
 import ProductForm from "@/custom_components/ProductForm";
+import ProductSkeletons from "@/custom_components/ProductSkeletons";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
 import type { ProductFormValues } from "@/types/product-form";
@@ -48,9 +49,9 @@ export default function EditProductPage() {
 
   return (
     <>
-      <h1>Edit Product</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">Edit Product</h1>
       <ErrorMessages messages={loadErrors} />
-      {!product && loadErrors.length === 0 && <p>Loading...</p>}
+      {!product && loadErrors.length === 0 && <ProductSkeletons count={1} />}
 
       {product && (
         <ProductForm
@@ -66,7 +67,12 @@ export default function EditProductPage() {
           errors={saveErrors}
         />
       )}
-      <Link href={`/products/${id}`}>Back to details</Link>
+      <Link
+        href={`/products/${id}`}
+        className="text-brand hover:underline dark:text-blue-400"
+      >
+        Back to details
+      </Link>
     </>
   );
 }

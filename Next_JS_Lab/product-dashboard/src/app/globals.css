@@ -1,32 +1,9 @@
 @import "tailwindcss";
 
-:root {
-  --color-primary: #1d4ed8;
-  --color-text: #1f2937;
-  --color-muted: #6b7280;
-  --color-border: #d1d5db;
-  --font-size-title: 1.25rem;
-  --font-size-small: 0.875rem;
-  --space-small: 0.5rem;
-  --space-medium: 1rem;
-}
+/* Dark mode is on when the <html> tag has the "dark" class. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-body {
-  color: var(--color-text);
-}
-
-main {
-  padding: var(--space-medium);
-}
-
-h1 {
-  font-size: 2rem;
-  font-weight: bold;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-medium);
-  margin-top: var(--space-medium);
+@theme {
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e3a8a;
 }

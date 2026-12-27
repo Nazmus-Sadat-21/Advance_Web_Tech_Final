@@ -39,13 +39,18 @@ export default function NewProductPage() {
 
   return (
     <>
-      <h1>Add Product</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">Add Product</h1>
       <ProductForm
         initialValues={emptyValues}
         onSubmit={createProduct}
         errors={errors}
       />
-      <Link href="/products">Back to products</Link>
+      <Link
+        href="/products"
+        className="text-brand hover:underline dark:text-blue-400"
+      >
+        Back to products
+      </Link>
     </>
   );
 }

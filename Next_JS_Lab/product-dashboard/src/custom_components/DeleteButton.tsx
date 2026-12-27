@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Button from "@/custom_components/Button";
 import ErrorMessages from "@/custom_components/ErrorMessages";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
@@ -35,9 +36,9 @@ export default function DeleteButton({
 
   return (
     <>
-      <button type="button" onClick={handleDelete} disabled={deleting}>
+      <Button variant="danger" onClick={handleDelete} disabled={deleting}>
         Delete
-      </button>
+      </Button>
       <ErrorMessages messages={errors} />
     </>
   );

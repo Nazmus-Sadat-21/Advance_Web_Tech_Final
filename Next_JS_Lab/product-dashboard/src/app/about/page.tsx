@@ -1,7 +1,7 @@
 export default function AboutPage() {
   return (
     <>
-      <h1>About</h1>
+      <h1 className="text-2xl font-bold sm:text-3xl">About</h1>
       <p>
         Product Inventory is a dashboard for viewing and managing products. It
         is built with Next.js, TypeScript and Tailwind CSS.

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import DeleteButton from "@/custom_components/DeleteButton";
+import StatusPills from "@/custom_components/StatusPills";
 import ToggleActiveButton from "@/custom_components/ToggleActiveButton";
 import type { Product } from "@/types/product";
-import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
   product: Product;
@@ -16,19 +16,28 @@ export default function ProductCard({
   onDeleted,
 }: ProductCardProps) {
   return (
-    <article className={styles.card}>
-      <h2 className={styles.title}>{product.name}</h2>
-      <p className={styles.category}>{product.category}</p>
-      <p className={styles.description}>
-        {product.description ?? "No description"}
+    <article
+      className={`flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900 ${product.isActive ? "" : "opacity-70"}`}
+    >
+      <div>
+        <h2 className="text-lg font-semibold">{product.name}</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          {product.category}
+        </p>
+      </div>
+      <StatusPills product={product} />
+      <p className="text-sm">{product.description ?? "No description"}</p>
+      <p className="text-xl font-bold text-brand dark:text-blue-400">
+        ${Number(product.price).toFixed(2)}
       </p>
-      <p>Price: ${Number(product.price).toFixed(2)}</p>
-      <p>Stock: {product.stock}</p>
-      <p>{product.isActive ? "Active" : "Inactive"}</p>
-      <Link className={styles.link} href={`/products/${product.id}`}>
+      <p className="text-sm">Stock: {product.stock}</p>
+      <Link
+        href={`/products/${product.id}`}
+        className="text-brand hover:underline dark:text-blue-400"
+      >
         View details
       </Link>
-      <div>
+      <div className="mt-auto flex flex-wrap gap-2">
         <ToggleActiveButton productId={product.id} onToggled={onToggled} />
         <DeleteButton product={product} onDeleted={onDeleted} />
       </div>

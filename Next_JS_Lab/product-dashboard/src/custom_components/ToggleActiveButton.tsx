@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Button from "@/custom_components/Button";
 import ErrorMessages from "@/custom_components/ErrorMessages";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
@@ -32,9 +33,9 @@ export default function ToggleActiveButton({
 
   return (
     <>
-      <button type="button" onClick={handleToggle} disabled={saving}>
+      <Button variant="secondary" onClick={handleToggle} disabled={saving}>
         Toggle Active
-      </button>
+      </Button>
       <ErrorMessages messages={errors} />
     </>
   );

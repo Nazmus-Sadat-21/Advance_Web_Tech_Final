@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
+import Button, { buttonStyles } from "@/custom_components/Button";
 import ErrorMessages from "@/custom_components/ErrorMessages";
+import InputField from "@/custom_components/InputField";
 import ProductGrid from "@/custom_components/ProductGrid";
+import ProductSkeletons from "@/custom_components/ProductSkeletons";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
 
@@ -49,30 +52,40 @@ export default function ProductsPage() {
 
   return (
     <>
-      <h1>Products</h1>
-      <Link href="/products/new">Add Product</Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold sm:text-3xl">Products</h1>
+        <Link href="/products/new" className={buttonStyles("primary")}>
+          Add Product
+        </Link>
+      </div>
 
-      <form onSubmit={handleSearch}>
-        <label htmlFor="keyword">Search by name </label>
-        <input
+      <form
+        onSubmit={handleSearch}
+        className="flex items-end gap-2 sm:max-w-md"
+      >
+        <InputField
           id="keyword"
+          label="Search by name"
           value={keyword}
           onChange={(event) => setKeyword(event.target.value)}
         />
-        <button type="submit">Search</button>
+        <Button type="submit">Search</Button>
       </form>
 
-      <ul>
+      <ul className="flex flex-wrap gap-2">
         {categories.map((category) => (
           <li key={category}>
-            <Link href={`/products/category/${encodeURIComponent(category)}`}>
+            <Link
+              href={`/products/category/${encodeURIComponent(category)}`}
+              className={buttonStyles("secondary")}
+            >
               {category}
             </Link>
           </li>
         ))}
       </ul>
 
-      {loading && <p>Loading...</p>}
+      {loading && <ProductSkeletons />}
       {!loading && <ErrorMessages messages={errors} />}
       {!loading && errors.length === 0 && products.length === 0 && (
         <p>{search.text === "" ? "No products yet" : "No products found"}</p>
