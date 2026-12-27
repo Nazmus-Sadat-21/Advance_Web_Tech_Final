@@ -14,7 +14,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <p className={styles.description}>
         {product.description ?? "No description"}
       </p>
-      <p>Price: ${product.price.toFixed(2)}</p>
+      <p>Price: ${Number(product.price).toFixed(2)}</p>
       <p>Stock: {product.stock}</p>
       <p>{product.isActive ? "Active" : "Inactive"}</p>
       <Link className={styles.link} href={`/products/${product.id}`}>
