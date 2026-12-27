@@ -46,10 +46,13 @@ export default function ProductDetailsPage() {
             <li>Created: {new Date(product.createdAt).toLocaleString()}</li>
             <li>Updated: {new Date(product.updatedAt).toLocaleString()}</li>
           </ul>
+          <Link href={`/products/${product.id}/edit`}>Edit</Link>
         </>
       )}
 
-      <Link href="/products">Back to products</Link>
+      <p>
+        <Link href="/products">Back to products</Link>
+      </p>
     </>
   );
 }

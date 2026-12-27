@@ -50,6 +50,7 @@ export default function ProductsPage() {
   return (
     <>
       <h1>Products</h1>
+      <Link href="/products/new">Add Product</Link>
 
       <form onSubmit={handleSearch}>
         <label htmlFor="keyword">Search by name </label>
